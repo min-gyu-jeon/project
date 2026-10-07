@@ -1,238 +1,212 @@
-### [https://www.MyEtherWallet.com](https://www.MyEtherWallet.com)
+# Chain LAB
+### 봉사시간 기반 암호화폐 보상 시스템
 
-### [Chrome Extension](https://chrome.google.com/webstore/detail/myetherwallet-cx/nlbmnnijcnlegkjjpcfjclmcfggfefdm)
+봉사활동 시간과 증빙 PDF를 제출하고, 지급받은 **TimeCoin(TMC)**을 서비스 내 상점에서 사용할 수 있도록 개발한 **팀 프로젝트**입니다. 블록체인의 기본 구조를 학습한 뒤, 지갑·스마트 컨트랙트·웹 API를 연결해 보상과 사용 흐름을 구현했습니다.
 
-### [Download the Latest Release](https://github.com/kvhnuke/etherwallet/releases/latest)
+🏆 **2025 제22회 IT인공지능학부 학술제 동상**
 
-- etherwallet-vX.X.X.X.zip is the smaller package containing the gh-pages branch aka MyEtherWallet.com
-- chrome-extension-vX.X.X.X.zip is the chrome extension package
-- source code is the full source for developers to get started with (although cloning or forking the mercury branch is probably a better choice)
+| 항목 | 내용 |
+| --- | --- |
+| 개발 형태 | 2025년 학술제 팀 프로젝트 |
+| 본인 | 전민규 · [min-gyu-jeon](https://github.com/min-gyu-jeon) |
+| 담당 역할 | 팀장, 프로젝트 기획·역할 분담, Python 기반 블록체인 구조 구현, Solidity 스마트 컨트랙트 개발, Web3.js 웹 연동, MetaMask/Ganache 연동, 증빙 업로드·보상 기능 |
+| 공개 코드 | Node.js/Express API 서버, 사용자·관리자·상점 화면, Web3.js 호출 및 컨트랙트 ABI |
+| 핵심 경험 | 블록체인 기본 구조 이해, 웹서비스와 스마트 컨트랙트 연동, 온체인 거래와 서버 기록 연결 |
 
+이 저장소에는 팀 프로젝트의 웹 화면과 API 서버가 포함되어 있습니다. 아래의 본인 역할은 학술제 개발 당시 담당 범위이며, 프로젝트 전체 기능에는 팀원의 기여가 함께 포함되어 있습니다.
 
-### MEW Around the Web
+## 프로젝트 개요
 
-- [Website: https://www.myetherwallet.com/](https://www.myetherwallet.com/)
-- [CX: https://chrome.google.com/webstore/detail/myetherwallet-cx/nlbmnnijcnlegkjjpcfjclmcfggfefdm](https://chrome.google.com/webstore/detail/myetherwallet-cx/nlbmnnijcnlegkjjpcfjclmcfggfefdm)
-- [Anti-phish CX](https://chrome.google.com/webstore/detail/etheraddresslookup/pdknmigbbbhmllnmgdfalmedcmcefdfn)
-- [FB: https://www.facebook.com/MyEtherWallet/](https://www.facebook.com/MyEtherWallet/)
-- [Twitter: https://twitter.com/myetherwallet](https://twitter.com/myetherwallet)
-- [Medium: https://medium.com/@myetherwallet](https://medium.com/@myetherwallet)
-- [Help Center: https://myetherwallet.groovehq.com/help_center](https://myetherwallet.groovehq.com/help_center)
-- [Github MEW Repo: https://github.com/kvhnuke/etherwallet](https://github.com/kvhnuke/etherwallet)
-- [Github MEW Org: https://github.com/MyEtherWallet](https://github.com/MyEtherWallet)
-- [Github Pages URL: https://kvhnuke.github.io/etherwallet/](https://kvhnuke.github.io/etherwallet/)
-- [Github Latest Releases: https://github.com/kvhnuke/etherwallet/releases/latest](https://github.com/kvhnuke/etherwallet/releases/latest)
-- [Github Anti-phish CX: https://github.com/409H/EtherAddressLookup](https://github.com/409H/EtherAddressLookup)
-- [Slack: https://myetherwallet.slack.com/ & https://myetherwallet.herokuapp.com/](https://myetherwallet.slack.com/ & https://myetherwallet.herokuapp.com/)
-- [Reddit: https://www.reddit.com/r/MyEtherWallet/](https://www.reddit.com/r/MyEtherWallet/)
-- [tayvano (founder) reddit: https://www.reddit.com/user/insomniasexx/](https://www.reddit.com/user/insomniasexx/)
-- [kvhnuke (founder) reddit: https://www.reddit.com/user/kvhnuke/](https://www.reddit.com/user/kvhnuke/)
-- [jordan (cmo) reddit: https://www.reddit.com/user/trogdortb001](https://www.reddit.com/user/trogdortb001)
-- [myetherwallet reddit user: https://www.reddit.com/user/myetherwallet](https://www.reddit.com/user/myetherwallet)
--  MEW ETH Donation Address: 0x7cB57B5A97eAbe94205C07890BE4c1aD31E486A8 (mewtopia.eth)
--  MEW BTC Donation Address: 1MEWT2SGbqtz6mPCgFcnea8XmWV5Z4Wc6
+봉사활동을 인증하는 과정에 디지털 보상을 연결하고, 그 보상을 실제 서비스 기능에서 사용하는 흐름을 만들고자 했습니다.
 
+초기에는 Python으로 트랜잭션, 블록 생성, 채굴·보상 구조를 구현하며 블록체인의 기본 동작을 학습했습니다. 이후 Solidity 기반 TimeCoin 컨트랙트와 Web3.js를 사용해 웹 화면에서 보상 지급, 잔액 조회, 코인 전송을 호출하고 Ganache·MetaMask로 로컬 테스트 환경을 구성했습니다.
 
-### `mercury` is the development branch. gh-pages contains only the smaller dist folder only and is served to MyEtherWallet.com
+**현재 공개 코드의 보상 흐름은 자동 지급 모델입니다.** 사용자가 입력한 봉사시간에 따라 먼저 컨트랙트의 보상 함수를 호출하고, 거래가 완료되면 PDF와 거래 해시를 서버에 저장합니다. 관리자는 제출 자료를 확인하고 필요할 때 코인을 회수하는 기능을 사용합니다.
 
-- Our infrastructure ("node") is on AWS. [You can also use your own node.](https://myetherwallet.github.io/knowledge-base/networks/run-your-own-node-with-myetherwallet.html)
-- We also provide access to Infura.io & Etherscan.io nodes. Use the drop-down in the top-right.
+## 주요 기능
 
+### 1. 지갑 연결과 잔액 조회
 
-### MyEtherWallet
+- MetaMask 계정 연결 및 현재 지갑 주소 표시
+- ETH 잔액과 TimeCoin(TMC) 잔액 조회
+- 계정 변경 시 사용자 정보와 잔액 갱신
+- 네트워크 변경 시 화면 재로딩
+- MetaMask가 없거나 연결되지 않은 경우 안내
 
-- MyEtherWallet is a free, open-source, client-side tool for easily & securely interacting with the Ethereum network. As one of the leading providers of Ethereum services, MyEtherWallet equips users with an easy-to-understand and accessible suite of tools for their needs.
-- It was created and is maintained by [kvhnuke](https://github.com/kvhnuke) and [tayvano](https://github.com/tayvano).
+### 2. 봉사활동 증빙과 자동 보상
 
-#### Features
+- 봉사시간 입력 및 보상 계산: **1시간당 10 TMC**
+- 증빙 PDF 선택과 업로드
+- Web3.js를 통한 `rewardSelf(amount)` 트랜잭션 호출
+- 보상 거래 완료 후 지갑 주소·봉사시간·지급량·거래 해시·PDF 기록 저장
+- 지급 결과와 거래 해시 표시
 
-- Create new wallets completely client side.
-- Access your wallet via unencrypted private key, encrypted private key, keystore files, mnemonics, or Digital Bitbox, Ledger Nano S or TREZOR hardware wallet.
-- Easily send ETH and *any* ERC-20 Standard Token. [Many tokens included as default.](https://myetherwallet.groovehq.com/knowledge_base/topics/can-i-send-my-steem-slash-btc-slash-ltc-slash-nem-slash-to-myetherwallet)
-- Generate, sign & send transactions offline, ensuring your private keys never touch an internet-connected device.
-- Securely access your ETH & Tokens on your [Digital Bitbox, Ledger or TREZOR Hardware Wallet](https://myetherwallet.groovehq.com/knowledge_base/topics/hardware-wallet-recommends) via the MyEtherWallet interface (Chrome & Opera natively, Firefox w/ [add-on](https://addons.mozilla.org/en-US/firefox/addon/u2f-support-add-on/))
-- Now in 18 languages thanks 100% to the amazing Ethereum community.
-- Supports URI Strings on Send Transaction Page.
-    - to=[address]
-    - value=[number]
-    - sendMode=[ether | token]
-    - tokenSymbol=[ARC | ICN | MKR | ....]
-    - gasLimit=[number] OR gas=[number]
-    - data=[hex data]
-    - Example 1: https://www.myetherwallet.com/?to=0x7cB57B5A97eAbe94205C07890BE4c1aD31E486A8&value=1&tokenSymbol=REP&gaslimit=50000#send-transaction
-    - Example 2: https://www.myetherwallet.com/?to=0x7cB57B5A97eAbe94205C07890BE4c1aD31E486A8&value=1&gaslimit=23000&data=0x5468616e6b20796f752c204d455720322e30#send-transaction
+### 3. TMC 상점과 구매 내역
 
+- 상품별 수량에 따른 구매 금액 계산
+- `transfer()`로 사용자 지갑에서 상점 지갑으로 TMC 전송
+- 전송 완료 후 구매 기록을 서버에 저장
+- 지갑 주소별 구매 내역과 처리 상태 조회
+- 구매 건에 대한 환불 요청
 
+### 4. 관리자 확인·회수·환불
 
-### Our Philosophy
+- 제출된 PDF와 봉사시간·지급량·거래 해시 확인
+- `slash()` 호출을 통한 사용자 코인 회수
+- 환불 요청 목록 조회
+- 상점 지갑에서 사용자에게 TMC를 전송한 뒤 서버의 환불 상태 갱신
 
- - **Empower the people**: Give people the ability to interact with the Ethereum blockchain easily, without having to run a full node.
- - **Make it easy & free**: Everyone should be able to create a wallet and send Ether & Tokens without additional cost.
- - **People are the Priority**: People are the most important & their experience trumps all else. If monetization worsens the experience, we don't do it. (e.g. ads)
- - **A learning experience, too**: We want to educate about Ethereum, security, privacy, the importance of controlling your own keys, how the blockchain works, and how Ethereum and blockchain technologies enable a better world.
- - **If it can be hacked, it will be hacked**: Never save, store, or transmit secret info, like passwords or keys.
- - **Offline / Client-Side**: User should be able to run locally and offline without issue.
- - **Private**: No tracking!!! No emails. No ads. No demographics. We don't even know how many wallets have been generated, let alone who / what / where you are.
- - **Open source & audit-able**
+관리자 화면과 관련 API는 학술제 시연용 기능입니다. 현재 서버에는 관리자 인증·인가가 구현되어 있지 않습니다.
 
+## 본인 담당 역할
 
+| 영역 | 담당 내용 |
+| --- | --- |
+| 기획·팀 운영 | 프로젝트 주제와 기능 기획, 팀원 역할 분담 |
+| 블록체인 기초 | Python 기반 트랜잭션·블록 생성·채굴 및 보상 구조 구현 |
+| 스마트 컨트랙트 | Solidity 기반 보상 기능 개발 |
+| 웹 연동 | Web3.js로 컨트랙트 함수 호출과 거래 결과 처리 |
+| 개발 환경 | Ganache 로컬 네트워크와 MetaMask 지갑 연동 |
+| 서비스 기능 | 봉사활동 증빙 PDF 업로드와 보상 지급 기능 구현 |
 
+## 기술 스택
 
-### Users (non-developers)
+### 현재 저장소에서 확인할 수 있는 기술
 
-- [It is recommended you start here.](https://myetherwallet.github.io/knowledge-base/getting-started/getting-started-new.html)
-- You can run MyEtherWallet.com on your computer. You can create a wallet completely offline & send transactions from the "Offline Transaction" page.
+| 구분 | 기술 | 용도 |
+| --- | --- | --- |
+| Frontend | HTML, CSS, JavaScript | 사용자·관리자·상점 화면 |
+| Web3 | Web3.js 1.10.0, MetaMask | 지갑 연결, 컨트랙트 호출, 잔액 조회 |
+| Backend | Node.js, Express 5 | 업로드·구매·환불 API |
+| File Upload | Multer 2 | 증빙 파일 업로드 |
+| Storage | JSON, Node.js File System | 증빙 기록과 구매·환불 상태 저장 |
+| Communication | HTTP API, CORS | 웹 화면과 로컬 API 서버 연결 |
+| Collaboration | Git, GitHub | 코드 및 개발 이력 관리 |
 
-1. Go to https://github.com/kvhnuke/etherwallet/releases/latest.
-2. Click on dist-vX.X.X.X.zip.
-3. Move zip to an airgapped computer.
-4. Unzip it and double-click index.html.
-5. MyEtherWallet.com is now running entirely on your computer.
+### 학술제 개발·테스트에 사용한 기술
 
-In case you are not familiar, you need to keep the entire folder in order to run the website, not just index.html. Don't touch or move anything around in the folder. If you are storing a backup of the MyEtherWallet repo for the future, we recommend just storing the ZIP so you can be sure the folder contents stay intact.
+**Python · Solidity · Remix IDE · Ganache**
 
-As we are constantly updating MyEtherWallet.com, we recommend you periodically update your saved version of the repo.
+Python 블록체인 원본과 Solidity `.sol` 소스, 컨트랙트 배포 스크립트는 현재 저장소에 포함되어 있지 않습니다. 공개 웹 코드에는 TimeCoin의 ABI와 배포 주소를 이용한 호출이 포함되어 있습니다.
 
+## 시스템 구조
 
+웹 화면에서 블록체인과 API 서버에 각각 요청을 보냅니다. **Node.js 서버가 직접 코인 거래를 실행하는 구조는 아닙니다.**
 
+```text
+사용자 / 관리자 / 상점 화면 (HTML · JavaScript)
+    │
+    ├─ Web3.js → MetaMask → TimeCoin 컨트랙트 → Ganache
+    │                       보상 / 전송 / 회수 / 잔액 조회
+    │
+    └─ HTTP API → Node.js / Express / Multer
+                          │
+                          ├─ uploads/              증빙 파일
+                          ├─ uploads/data.json     증빙·보상 기록
+                          └─ uploads/purchases.json 구매·환불 기록
+```
 
+### 보상 처리 순서
 
+1. MetaMask 지갑을 연결합니다.
+2. 봉사시간을 입력하고 증빙 PDF를 선택합니다.
+3. `rewardSelf(봉사시간 × 10)`을 호출합니다.
+4. 거래가 완료되면 PDF와 `transactionHash`를 `POST /upload`로 전송합니다.
+5. 서버가 기록을 저장하고, 화면은 결과와 갱신된 잔액을 표시합니다.
 
-### Developers
+구매와 환불도 **온체인 코인 전송 → 서버 기록 반영** 순서로 처리합니다. 두 단계는 하나의 원자적 트랜잭션으로 묶여 있지 않습니다.
 
-If you want to help contribute, here's what you need to know to get it up and running and compiling.
+## Troubleshooting
 
-- Both the Chrome Extension and the MyEtherWallet.com are compiling from the same codebase. This code is found in the `app` folder. Don't touch the `dist` or `chrome-extension` folders.
-- We use angular and bootstrap. We used to use jQuery and Bootstrap until it was converted in April 2016. If you wonder why some things are set up funky, that's why.
-- The mercury branch is currently the active development branch. We then push the dist folder live to gh-pages, which then gets served to MyEtherWallet.com.
-- We use npm / gulp for compiling. There is a lot of stuff happening in the compilation.
-- Old node setups can be found in in `json_relay_node` (node.js) & `json_relay_php` (php). These are great resources for developers looking to get started and launch a public node on a $40 Linode instance.
+아래 두 사례는 학술제 프로젝트 개발 당시의 문제 해결 경험입니다.
 
-**Getting Started**
+### 1. 반복 배포와 테스트를 위한 로컬 블록체인 환경 구성
 
-- Start by running `npm install`.
-- Run `npm run dev`. Gulp will then watch & compile everything and then watch for changes to the HTML, JS, or CSS.
-- For distribution, run `npm run dist`.
+**문제**  
+스마트 컨트랙트를 반복적으로 배포하고 거래를 확인하는 과정에서 네트워크 설정과 가스 비용 부담 때문에 기능을 검증하기 어려웠습니다.
 
-**Folder Structure**
-- `fonts` and `images` get moved into their respective folders. This isn't watched via gulp so if you add an image or font, you need to run `gulp` again.
-- `includes` are the pieces of the pages / the pages themselves. These are pretty self-explanatory and where you will make most frontend changes.
-- `layouts` are the pages themselves. These basically take all the pieces of the pages and compile into one massive page. The navigation is also found here...sort of.
-    * `index.html` is for MyEtherWallet.com.
-    * `cx-wallet.html` is the main page for the Chrome Extension.
-    * `embedded.html` is for https://www.myetherwallet.com/embedded.html.
+**원인**  
+개발 단계의 반복 테스트에도 외부 네트워크와 거래 실행 비용을 고려해야 했습니다. 기능을 수정할 때마다 같은 조건으로 테스트할 환경이 필요했습니다.
 
-- You can control what shows up on MyEtherWallet.com vs the Chrome Extension by using: `@@if (site === 'cx' )  {  ...  }` and `@@if (site === 'mew' ) { ... }`. Check out `sendTransaction.tpl` to see it in action. The former will only compile for the Chrome Extension. The latter only to MyEtherWallet.com.
-- `embedded.html` is for embedding the wallet generation into third-party sites. [Read more about it and how to listen for the address generated here.](https://www.reddit.com/r/ethereum/comments/4gn37o/embeddable_myetherwallet_super_simple_wallet/)
-- The wallet decrypt directives are at `scripts/directives/walletDecryptDrtv.js`. These show up on a lot of pages.
-- The navigation is in `scripts/services/globalServices.js`. Again, we control which navigation items show up in which version of the site in this single file.
-- As of September 2016, almost all the copy in the .tpl files are only there as placeholders. It all gets replaced via angular-translate. If you want to change some copy you need to do so in `scripts/translations/en.js` folder. You should also make a note about what you changed and move it to the top of the file so that we can make sure it gets translated if necessary.
-- `styles` is all the less. It's a couple custom folders and bootstrap. This badly needs to be redone. Ugh.
+**해결**  
+Ganache 기반 로컬 블록체인으로 테스트 환경을 구성했습니다. Solidity 컨트랙트를 배포하고, MetaMask와 Web3.js를 같은 로컬 네트워크에 연결해 보상·전송·잔액 조회를 확인했습니다.
 
+**결과**  
+실제 가스 비용 부담 없이 컨트랙트 배포와 트랜잭션 테스트를 반복할 수 있는 환경을 마련했습니다.
 
+**배운 점**  
+기술 선택에는 서비스 기능뿐 아니라 개발·테스트의 비용과 재현성도 포함됩니다. 개발 목적에 맞는 환경을 먼저 구성하면 연동 문제를 단계별로 확인하기 쉬워집니다.
 
+### 2. 스마트 컨트랙트 배포 후 웹서비스 호출 오류
 
+**문제**  
+Solidity 컨트랙트를 배포한 뒤 웹서비스에서 보상 지급 등 일부 기능이 정상적으로 연결되지 않았습니다.
 
+**원인**  
+웹 화면에서 사용하는 Contract Address와 ABI가 실제 배포 정보와 일치하지 않거나, MetaMask가 Ganache와 다른 네트워크를 사용하면 원하는 컨트랙트를 호출할 수 없었습니다.
 
+**해결**  
+재배포한 컨트랙트의 주소와 ABI를 확인해 웹 화면의 설정을 맞췄습니다. MetaMask의 네트워크·계정 설정도 Ganache 환경과 일치하도록 점검했습니다.
 
-### Use Your Own Servers / Node Guide
+**결과**  
+웹 화면에서 컨트랙트 함수를 호출해 보상 지급 기능을 연결할 수 있었습니다.
 
-- [Setting up on AWS super easily.](https://github.com/MyEtherWallet/docker-geth-lb)
+**배운 점**  
+서로 다른 기술을 연결할 때는 개별 코드와 함께 주소·인터페이스·네트워크 정보의 일관성을 확인해야 합니다. 재배포 후에는 웹에서 사용하는 설정도 함께 갱신해야 한다는 점을 배웠습니다.
 
-- [Running MyEtherWallet w/ Your Own Personal Node](https://myetherwallet.github.io/knowledge-base/networks/run-your-own-node-with-myetherwallet.html)
+관련 코드: [user.html](user.html) · [admin.html](admin.html) · [shop.html](shop.html)
 
-- [Guide by benjaminion for MEW + Ledger Nano S + Local Parity Node](https://github.com/benjaminion/eth-parity-qnap/wiki/Connecting-to-MyEtherWallet)
+## 실행 안내
 
-**Old**
+### API 서버 실행
 
-- https://github.com/kvhnuke/etherwallet/issues/226.
+Node.js와 npm이 설치된 환경에서 저장소 루트에서 실행합니다.
 
-- [Announcing MyEtherWallet v3.4: The Node Switcher](https://www.reddit.com/r/ethereum/comments/5lqx90/announcing_myetherwallet_v34_the_node_switcher/)**
+```bash
+npm install
+npm start
+```
 
+API 서버는 `http://localhost:3000`에서 실행되며 `uploads/` 폴더를 생성합니다. 서버의 데이터는 로컬 JSON 파일에 저장됩니다.
 
+### 웹 화면과 블록체인 연결
 
+1. HTML 파일은 별도의 정적 웹 서버에서 제공합니다. 현재 Express 서버는 `/uploads` 파일만 정적으로 제공합니다.
+2. 테스트할 Ganache 네트워크와 MetaMask 계정을 준비합니다.
+3. TimeCoin 컨트랙트를 준비하고 아래 파일의 `contractAddress`와 `contractABI`를 실제 배포 정보로 맞춥니다.
+4. `shop.html`의 `adminAddress`와 `admin.html`의 `shopOwner`를 사용할 상점 지갑 주소로 맞춥니다.
+5. `user.html`, `shop.html`, `admin.html` 순서로 기능을 확인합니다.
 
+저장소에 컨트랙트 원본·배포 스크립트가 포함되지 않아, 현재 파일만으로 전체 블록체인 환경을 새로 배포하는 과정은 재현할 수 없습니다. 기존 배포 환경 또는 동일한 인터페이스의 컨트랙트가 필요합니다.
 
+## 주요 코드와 API
 
-### How to Help Translate
+| 파일 | 내용 |
+| --- | --- |
+| [server.js](server.js) | 파일 업로드, 구매·환불 상태 처리, JSON 저장, 업로드 파일 제공 |
+| [user.html](user.html) | 지갑 연결, 봉사시간 계산, 보상 호출, PDF 업로드 |
+| [shop.html](shop.html) | TMC 구매, 구매 내역, 환불 요청 |
+| [admin.html](admin.html) | 증빙 확인, 코인 회수, 환불 실행 |
+| [package.json](package.json) | 서버 의존성과 실행 명령 |
 
-**A couple of notes:**
+| Method | Endpoint | 용도 |
+| --- | --- | --- |
+| POST | `/upload` | PDF 및 보상 거래 기록 저장 |
+| GET | `/files` | 증빙 업로드 목록 조회 |
+| POST | `/buy` | 구매 기록 저장 |
+| GET | `/history?address=...` | 지갑별 구매 내역 조회 |
+| POST | `/refundRequest` | 환불 요청 |
+| GET | `/refundRequests` | 환불 요청 목록 조회 |
+| POST | `/refundDone` | 환불 완료 상태 반영 |
 
-- Everything on the entire site is broken down into lines and in this one file. The uppermost items are the highest priority and the further you go down, the less of a priority it is.
-- You can add comments anywhere by wrapping it in /* Your Comment Here */. If you want to leave a note for yourself or someone else, do so in this format. That way it doesn't screw up the code or show up somewhere on the site.
-- Don't delete any lines. Just leave it in English if you don't know how to translate it.
-- Always make sure each line ends with `',`. So the format is `NAME: ' your text here ',` You only need to change the `your text here` part - try not to touch anything else.
+루트의 `server.js`와 위 세 HTML 파일이 이 README에서 설명하는 주요 경로입니다. `mask.js`, `maskdemo.html`, `Chain LAB/`, `서버 코드/`에는 초기 시연 또는 별도 버전 코드가 함께 있습니다.
 
-**If you are NOT a developer and have no idea how this works:**
+## 향후 개선 방향
 
-Anyone can help out and it looks way more complicated than it is! If you would rather not deal with Github, please send us an email to info@myetherwallet.com and I'll email you the file and you can make changes and send it back to us and I'll make sure you don't screw anything up. If you feel like experiencing something new, read on!
-
-1. Sign into your Github account or make a new Github account.
-2. Go to https://github.com/kvhnuke/etherwallet/tree/mercury/app/scripts/translations
-3. Click on the language file you want to update.
-4. Look in the upper right. Click the pencil icon. This will then tell you, *"You’re editing a file in a project you don’t have write access to. We’ve created a fork of this project for you to commit your proposed changes to. Submitting a change to this file will write it to a new branch in your fork, so you can send a pull request."* Ignore it all.
-5. In your browser, start translating. Translate as little or as much as you want.
-6. Scroll down to halfway to the translator's section. Enter your name/username, donation address, and any comments you would like to leave.
-7. When you are done, tell us what language you updated. You can also leave any notes about problems you had or things you'd like us to know.
-8. Click the green "Propose File change" button.
-9. This next page is a review of what you did.
-10. Click the "Create Pull Request" button.....twice. [Screenshot](https://ipfs.pics/ipfs/QmZJJvPxXu7BFHDQ1zj1a73EATQETbsDuAJVEJnatTHrms).
-11. That's it. You successfully made a new pull request! Tell all your friends.
-12. We will now review it and pull it in and it will be made live on the site. We may also ask you questions if something is confusing for whatever reason.
-
-**If you are a developer and familiar with GitHub, Pull Requests, and know how to save a JS file as a .js file rather than a Word Doc:**
-
-1. Clone the [mercury branch](https://github.com/kvhnuke/etherwallet/tree/mercury).
-2. Go to `/app/scripts/translations/`.
-3. Open the language you want to translate.
-4. Translate as much or as little as you wish.
-5. Add your name/username, donation address, and any notes you would like on in the translator's section, about halfway down.
-6. Open a PR and leave us a brief description of what you did and any issues you ran into or comments you have.
-
-Read more @ [Help us translate MyEtherWallet.com into ALL THE LANGUAGES!](https://www.reddit.com/r/ethereum/comments/4z55s2/help_us_translate_myetherwalletcom_into_all_the/)
-
-
-
-
-
-
-
-### Contact
-If you can think of any other features or run into bugs, let us know. You can fork, open a PR, open an issue, or support at myetherwallet dot com.
-
-
-
-
-
-
-### Announcement History
-
-- 08/12/15: [Launch Post: Ether Wallet Generator (for now)](https://www.reddit.com/r/ethereum/comments/3gkknd/ether_wallet_generator_for_now/). Never forget where you [came from](https://ipfs.pics/ipfs/QmXFK6NBy81ibvTEwnwwEUecXiRyQBriJUnKpaCaE4w7nF).
-- 08/19/15: [ETHER WALLET- Ready for the second round?](https://www.reddit.com/r/ethereum/comments/3h6o38/ether_wallet_ready_for_the_second_round/). We the domain name & SSL.
-- 08/24/15: [Lets purchase Augur rep, the easy way!](https://www.reddit.com/r/ethereum/comments/3i6eyd/lets_purchase_augur_rep_the_easy_way/)
-- 02/08/16: [MyEtherWallet Chrome Extension: The Beta has Arrived](https://www.reddit.com/r/ethereum/comments/44vbef/myetherwallet_chrome_extension_the_beta_has/)
-- 03/03/16: [We’ve heard you loud and clear so tonight…we've launch offline / advanced transactions for MyEtherWallet.com](https://www.reddit.com/r/ethereum/comments/48rf3d/weve_heard_you_loud_and_clear_so_tonightweve/)
-- 03/05/16: [[Small Announcement] We updated the "Generate Wallet" Page & "Help" Page on MyEtherWallet.com to be more noob-friendly. Hit us with your feedback, please.](https://www.reddit.com/r/ethereum/comments/493t5u/small_announcement_we_updated_the_generate_wallet/)
-- 04/18/16: [MyEtherWallet.com v2.0 (aka Mewtwo) has arrived!](https://www.reddit.com/r/ethereum/comments/4faooz/myetherwalletcom_v20_aka_mewtwo_has_arrived/)
-- 04/28/16: [Embeddable MyEtherWallet: Super Simple Wallet Generation w/ ability to get the address generated](https://www.reddit.com/r/ethereum/comments/4gn37o/embeddable_myetherwallet_super_simple_wallet/)
-- 04/30/16: [How to participate in “The DAO” creation via MyEtherWallet (yes...right NOW!)](https://www.reddit.com/r/ethtrader/comments/4h3xph/how_to_participate_in_the_dao_creation_via/)
-- 05/30/16: [MyEtherWallet Update: Send DAO Tokens, Vote on Proposals, and the Chrome Extension finally gets updated!!](https://www.reddit.com/r/ethereum/comments/4lf71h/myetherwallet_update_send_dao_tokens_vote_on/)
-- 06/07/16: [⚠ BEWARE: MYETHERWALLET >>.INFO<< IS A PHISHING SCAM AND WILL TAKE ALL YOUR FUNDS. myEtherWallet is MyEtherWallet.com](https://www.reddit.com/r/ethereum/comments/4rpurc/beware_myetherwallet_info_is_a_phishing_scam_and/)
-- 07/28/16: [MyEtherWallet now Supports Sending Any Ethereum Token (ERC-20) — also learn about our future plans](https://www.reddit.com/r/ethereum/comments/4v0r32/myetherwallet_now_supports_sending_any_ethereum/)
-- 07/28/16: [MyEtherWallet, Preventing Replays, and Ethereum Classic (ETC)](https://www.reddit.com/r/ethereum/comments/4v1y2t/myetherwallet_preventing_replays_and_ethereum/)
-- 08/14/16: [⚠ Malicious Phisher is running Google Ads for MyEtherWallet.com ⚠ It does NOT go to MyEtherWallet.com. Always check the URL before accessing or creating a new wallet! Use your bookmarks bar!](https://www.reddit.com/r/ethereum/comments/4xpj0u/malicious_phisher_is_running_google_ads_for/)
-- 08/22/16: [Help us translate MyEtherWallet.com into ALL THE LANGUAGES!](https://www.reddit.com/r/ethereum/comments/4z55s2/help_us_translate_myetherwalletcom_into_all_the/)
-- 11/21/16: [Massive MyEtherWallet.com Update: Better URIs, The Hardfork, and looking back at the Golem Crowdfund.](https://www.reddit.com/r/ethereum/comments/5e3alw/massive_myetherwalletcom_update_better_uris_the/)
-- 1/2/17: [Announcing MyEtherWallet v3.4: The Node Switcher](https://www.reddit.com/r/ethereum/comments/5lqx90/announcing_myetherwallet_v34_the_node_switcher/)
-- 1/9/17: [Announcing MyEtherWallet v3.4.3: Interacting with Contracts](https://www.reddit.com/r/ethereum/comments/5n0dj0/announcing_myetherwallet_v343_interacting_with/?utm_content=title&utm_medium=user&utm_source=reddit&utm_name=frontpage)
-- 2/3/17: [MyEtherWallet.com v3.4.7: You can use your TREZOR on MEW. Thanks to all who made this a reality 🤗](https://www.reddit.com/r/ethereum/comments/5rsfu9/myetherwalletcom_v347_you_can_use_your_trezor_on/?utm_content=comments&utm_medium=user&utm_source=reddit&utm_name=frontpage)
-- 2/16/17: [MyEtherWallet v3.5.0: Swap ETH <-> BTC <-> REP via Bity, directly from MEW! (also: Parity backup phrase support + add'l contract features + our roadmap)](https://www.reddit.com/r/ethereum/comments/5ueysp/myetherwallet_v350_swap_eth_btc_rep_via_bity/?utm_content=comments&utm_medium=user&utm_source=reddit&utm_name=frontpage)
-- 4/9/17: [Ethereum vanity address generator](https://www.reddit.com/r/ethereum/comments/5yeb4n/ethereum_vanity_address_generator/?utm_content=comments&utm_medium=user&utm_source=reddit&utm_name=frontpage)
-- 4/30/17: [MEW v3.6.6: Enables you to access any path for your Mnemonic, Ledger & TREZOR. (ATTN: folks who have ETH / ETC / Tokens stuck in a different path)](https://www.reddit.com/r/ethereum/comments/68f70l/mew_v366_enables_you_to_access_any_path_for_your/)
-- 5/7/17: [ENS disguise bid issue on MyEtherWallet](https://www.reddit.com/r/ethereum/comments/69vz57/ens_disguise_bid_issue_on_myetherwallet/)
-- - 8/15/17: [MyEtherWallet needs motivated devs!](https://www.reddit.com/r/ethereum/comments/6tqrs1/myetherwallet_needs_motivated_devs/?utm_content=comments&utm_medium=user&utm_source=reddit&utm_name=frontpage)
-- 10/28/17: [MyEtherWallet - New Contract Interaction Tools](https://www.reddit.com/r/ethereum/comments/7961ml/myetherwallet_new_contract_interaction_tools/)
-
-#### MyEtherWallet.com & MyEtherWallet CX are licensed under The MIT License (MIT).
-#project
-# project
+- Python·Solidity 원본과 배포 절차를 추가해 전체 환경 재현
+- 서버의 지갑 소유 증명과 관리자 인증·인가 적용
+- 봉사시간·지급량·파일 형식을 서버와 컨트랙트에서 검증
+- 서버가 거래 내역을 확인하도록 구성하고 중복 보상 방지
+- 온체인 성공 후 서버 저장 실패를 복구하는 재처리 구조 마련
+- JSON 파일 저장을 데이터베이스로 전환
+- 컨트랙트 주소·ABI·네트워크 설정을 공통 구성으로 관리
